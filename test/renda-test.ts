@@ -1,4 +1,5 @@
-import test from 'ava';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
 
 import { createSVGWindow } from 'svgdom';
 import { SVG, registerWindow } from '@svgdotjs/svg.js';
@@ -12,12 +13,12 @@ const document = window.document;
 registerWindow(window, document);
 const canvas = SVG(document.documentElement);
 
-test('time to offset', t => {
+test('time to offset', () => {
   const model = new CalRendaModel();
   const renda = new CalRenda(canvas, model);
 
-  t.is(renda.timeToOffset(new Time(8, 0)), 0);
-  t.is(renda.timeToOffset(new Time(9, 0)), 100);
-  t.is(renda.timeToOffset(new Time(10, 45)), 275);
-  t.is(renda.timeToOffset(new Time(18, 15)), 1025);
+  assert.strictEqual(renda.timeToOffset(new Time(8, 0)), 0);
+  assert.strictEqual(renda.timeToOffset(new Time(9, 0)), 100);
+  assert.strictEqual(renda.timeToOffset(new Time(10, 45)), 275);
+  assert.strictEqual(renda.timeToOffset(new Time(18, 15)), 1025);
 });
